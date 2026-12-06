@@ -4,7 +4,7 @@ SEA710 course project (Seneca Polytechnic), Group 3: Cody, Kevin, Ryan, Amir.
 
 Upload a photo of a meal and get an estimate of what is on the plate, how much of each food there is, and how many calories the meal has, with a stated range.
 
-- **Project website (with the live demo):** https://cody935.github.io/SEA700-Project/
+- **Project website (with the Colab live demo):** https://cody935.github.io/SEA700-Project/
 - **Code:** this repository
 
 > These are rough estimates for a course project, not medical or dietary advice.
@@ -19,7 +19,13 @@ Upload a photo of a meal and get an estimate of what is on the plate, how much o
 | `earlier_work/` | Our first pipeline, the dish detector evaluation, tests and earlier app versions |
 | `docs/` | Source of the project website (GitHub Pages) |
 
-## Run the app
+## Try the app without installing anything
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Cody935/SEA700-Project/blob/main/app/run_in_colab.ipynb)
+
+Open the notebook, choose **Runtime, Run all**, wait 2 to 4 minutes, and open the `gradio.live` link printed by the last cell. It runs in your own Colab session (a CPU runtime is enough). The project website also has this button.
+
+## Run the app on your computer
 
 ```bash
 git clone https://github.com/Cody935/SEA700-Project

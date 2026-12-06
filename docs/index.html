@@ -88,8 +88,9 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
 
 <section id="demo"><div class="wrap">
   <h2>Try it</h2>
-  <p class="sec-lead">Upload a photo with the <b>whole plate in view</b>. Photos taken from directly above give a per-food breakdown; photos taken at an angle give one whole-plate total. Set the plate diameter (default 26&nbsp;cm): the plate is the ruler used to turn pixels into grams.</p>
+  <p class="sec-lead">The app runs in <b>your own free Google Colab session</b>, so there is nothing to install. Upload a photo with the <b>whole plate in view</b>. Photos taken from directly above give a per-food breakdown; photos taken at an angle give one whole-plate total. Set the plate diameter (default 26&nbsp;cm): the plate is the ruler used to turn pixels into grams.</p>
   <div id="demo-box"></div>
+  <div id="shots" class="grid two"></div>
   <p style="color:var(--muted);font-size:.92rem;margin-top:10px">These are rough estimates for a course project. They are not medical or dietary advice.</p>
 </div></section>
 
@@ -186,6 +187,7 @@ python frontend.py          # opens http://127.0.0.1:7860</pre>
 pip install numpy pandas requests matplotlib pillow torch torchvision
 python train_angled_model.py --stage download
 python train_angled_model.py --stage train --arch resnet34 --img 224 --frames-per-video 3 --epochs 12 --allow-cpu</pre>
+  <p>No installation? Open <code>app/run_in_colab.ipynb</code> in Google Colab (the &ldquo;Open in Colab&rdquo; button in the demo section) and choose Runtime &rarr; Run all.</p>
   <p>The ingredient segmenter and the height/portion models are trained with the two Colab notebooks in <code>training/</code>.</p>
 </div></section>
 
@@ -225,8 +227,26 @@ python train_angled_model.py --stage train --arch resnet34 --img 224 --frames-pe
     p.innerHTML = 'Not loading? <a href="' + cfg.DEMO_URL + '" target="_blank" rel="noopener">Open the demo in its own tab</a>. The free server may need about a minute to wake up.';
     box.appendChild(p);
   } else {
-    box.innerHTML = '<div class="notice"><b>The live demo is not connected yet.</b> You can run the same app on your own computer: see <a href="#run">Run it yourself</a>.</div>';
+    if (cfg.COLAB_URL) {
+      box.innerHTML = '<div class="card"><h3 style="margin-top:0">Run the live demo in Google Colab (free)</h3>' +
+        '<ol class="clean" style="padding-left:22px"><li>Click <b>Open in Colab</b> and sign in with any Google account.</li>' +
+        '<li>In Colab choose <b>Runtime &rarr; Run all</b>.</li>' +
+        '<li>After about 2&ndash;4 minutes the last cell prints a link that ends in <code>gradio.live</code>. Open it and upload a photo.</li></ol>' +
+        '<a class="btn primary" href="' + cfg.COLAB_URL + '" target="_blank" rel="noopener">Open in Colab</a>' +
+        '<p style="color:var(--muted);font-size:.92rem;margin:12px 0 0">The link only works while the Colab cell is running, so each visitor starts their own copy. You can also <a href="#run">run it on your own computer</a>.</p></div>';
+    } else {
+      box.innerHTML = '<div class="notice"><b>The live demo is not connected yet.</b> You can run the same app on your own computer: see <a href="#run">Run it yourself</a>.</div>';
+    }
   }
+  var shots = cfg.SCREENSHOTS || [];
+  var sb = document.getElementById('shots');
+  if (shots.length) {
+    shots.forEach(function(sh){
+      var fg = document.createElement('figure');
+      fg.innerHTML = '<img src="' + sh.src + '" alt="' + (sh.caption || 'App screenshot') + '"><figcaption>' + (sh.caption || '') + '</figcaption>';
+      sb.appendChild(fg);
+    });
+  } else { sb.hidden = true; }
   var v = cfg.VIDEO_URL;
   if (v) {
     document.getElementById('video').hidden = false;
