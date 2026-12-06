@@ -1,0 +1,7 @@
+gradio==6.33.0
+ultralytics==8.4.226
+torch
+torchvision
+opencv-python
+numpy
+pillow

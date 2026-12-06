@@ -1,0 +1,101 @@
+class,serving_g,kcal_per_100g,range_pct,verified,notes
+rice,150,130,20,yes,USDA FDC 169757 cooked long-grain 130 kcal/100g
+eels on rice,300,272,25,partial,unagi kabayaki: FatSecret generic 272 kcal/100g; plain eel USDA 236; other sites 255-330
+pilaf,200,137,25,partial,USDA rice pilaf 137 kcal/100g via mirror (FDC 2709077); other sites 125-148
+chicken-'n'-egg on rice,350,130,25,no,oyakodon
+pork cutlet on rice,350,170,25,no,katsudon
+beef curry,300,156,25,partial,Japanese beef curry 462 g = 721 kcal (156/100g); range 137-209 across sources
+sushi,90,160,25,partial,about 3 nigiri pieces at about 30 g each; nigiri 152-170 kcal/100g
+chicken rice,350,150,25,partial,chicken fried rice 117-179 kcal/100g across sources
+fried rice,250,174,25,yes,USDA restaurant fried rice without meat 174 kcal/100g
+tempura bowl,350,190,25,no,tendon
+bibimbap,400,140,25,partial,generic bibimbap 79-146 kcal/100g across sources; 140 chosen
+toast,30,290,20,yes,USDA toasted white bread 290-293 kcal/100g; 1 slice about 30 g
+croissant,60,406,20,yes,USDA-derived 406 kcal/100g via mirror sites (range 340-420 across products)
+roll bread,50,265,20,partial,white hamburger-bun range 246-279 kcal/100g via mirror sites
+raisin bread,60,274,20,yes,USDA SR bread raisin enriched 274 kcal/100g via mirror sites
+chip butty,200,230,25,no,chips in bread roll
+hamburger,145,290,20,partial,USDA single-patty on bun 145 g = 418 kcal (~288 kcal/100g); mirror sites 285-300
+pizza,150,267,25,yes,USDA cheese pizza regular crust 266-268 kcal/100g; 2 slices
+sandwiches,150,270,25,partial,USDA-derived ham/cheese on white bread 241-300 kcal/100g
+udon noodle,300,130,25,partial,cooked udon 124-131 kcal/100g; broth extra
+tempura udon,350,140,25,partial,restaurant-style 140 kcal/100g (app-tracked); packaged instant 420-470 excluded
+soba noodle,250,99,25,yes,USDA cooked soba 99 kcal/100g
+ramen noodle,450,120,25,partial,cooked noodles 137-160 kcal/100g via mirror sites; broth extra; USDA entry not found
+beef noodle,400,120,25,no,
+tensin noodle,350,150,25,no,
+fried noodle,300,150,25,no,yakisoba-type
+spaghetti,250,158,25,yes,USDA cooked enriched spaghetti 158 kcal/100g
+Japanese-style pancake,200,200,25,no,okonomiyaki
+takoyaki,240,165,25,partial,100 g 154-175 kcal (most sources); 1 ball about 40 g; 6 balls about 240 g
+gratin,250,150,25,no,
+sauteed vegetables,150,70,25,no,
+croquette,100,200,25,partial,fried potato croquette 180-215 kcal/100g (non-USDA sources)
+grilled eggplant,150,50,25,no,
+sauteed spinach,100,50,25,no,
+vegetable tempura,150,180,25,no,
+miso soup,200,24,25,yes,USDA 'Soup, miso or tofu' 24 kcal/100g
+potage,250,80,25,no,
+sausage,100,325,25,partial,USDA cooked pork link 267-438 kcal/100g; pan-fried 325
+oden,250,80,25,no,
+omelet,150,154,25,yes,USDA egg omelet 153-154 kcal/100g
+ganmodoki,100,200,25,no,
+jiaozi,150,200,25,partial,pork gyoza 150-340 kcal/100g across sources; brand 196 kcal/100g; about 6 dumplings
+stew,300,100,25,no,
+teriyaki grilled fish,120,180,25,no,
+fried fish,120,200,25,no,
+grilled salmon,120,206,25,yes,USDA farmed Atlantic salmon cooked dry heat 206 kcal/100g (FDC 175168)
+salmon meuniere,150,200,25,no,
+sashimi,100,109,25,partial,USDA raw yellowfin tuna 104-109 kcal/100g; other fish vary
+grilled pacific saury,120,200,25,no,
+sukiyaki,300,102,25,partial,sukiyaki 93-102 kcal/100g; packaged versions up to 190
+sweet and sour pork,200,265,25,yes,USDA restaurant sweet and sour pork 260-270 kcal/100g (FDC 168082)
+lightly roasted fish,120,150,25,no,
+steamed egg hotchpotch,200,80,25,no,
+tempura,150,230,25,no,
+fried chicken,150,305,25,partial,USDA breaded fried chicken pieces 300-307 kcal/100g
+sirloin cutlet,150,280,25,partial,tonkatsu 230-330 kcal/100g across sources
+nanbanzuke,150,180,25,no,
+boiled fish,150,120,25,no,
+seasoned beef with potatoes,250,150,25,no,
+hambarg steak,150,230,25,no,
+beef steak,200,210,25,partial,USDA cooked top sirloin 177-243 kcal/100g depending on trim
+dried fish,50,250,25,no,
+ginger pork saute,200,200,25,no,
+spicy chili-flavored tofu,200,120,25,no,
+yakitori,100,150,25,partial,chicken yakitori 130-161 kcal/100g; packaged up to 196; about 3 skewers
+cabbage roll,150,130,25,no,
+rolled omelet,150,154,25,yes,USDA egg omelet 153-154 kcal/100g
+egg sunny-side up,60,200,20,yes,USDA fried egg 196-201 kcal/100g; 1 egg about 60 g
+fermented soybeans,50,211,25,yes,USDA natto 211-212 kcal/100g (FDC 172443)
+cold tofu,150,76,25,partial,USDA regular tofu 76 kcal/100g (FDC 172476); firm tofu 144 is a different product
+egg roll,80,250,25,no,
+chilled noodle,250,160,25,partial,packaged hiyashi-chuka noodles 158-162 kcal/100g; dish varies
+stir-fried beef and peppers,200,150,25,no,
+simmered pork,150,220,25,no,
+boiled chicken and vegetables,250,120,25,no,
+sashimi bowl,300,140,25,no,
+sushi bowl,300,150,25,no,
+fish-shaped pancake with bean jam,60,280,25,no,
+shrimp with chill source,200,160,25,no,
+roast chicken,150,230,25,no,
+steamed meat dumpling,80,220,25,no,about 2 dumplings
+omelet with fried rice,300,160,25,no,
+cutlet curry,350,170,25,no,
+spaghetti meat sauce,300,160,25,no,
+fried shrimp,100,242,25,yes,USDA shrimp mixed species breaded and fried 242 kcal/100g (FDC 171970)
+potato salad,150,143,25,yes,USDA home-prepared potato salad 140-143 kcal/100g
+green salad,100,16,25,yes,USDA-based mixed greens 15-17 kcal/100g
+macaroni salad,150,180,25,partial,USDA-derived 160-200 kcal/100g; mayonnaise versions higher
+Japanese tofu and vegetable chowder,250,60,25,no,
+pork miso soup,250,70,25,no,
+chinese soup,250,60,25,no,
+beef bowl,350,155,25,partial,gyudon 107-175 kcal/100g across databases
+kinpira-style sauteed burdock,80,117,25,partial,one Japanese database 117 kcal/100g; recipes 117-138
+rice ball,110,170,25,partial,plain onigiri 168-184 kcal/100g; filled 128-157
+pizza toast,100,250,25,no,
+dipping noodles,250,110,25,no,tsukemen
+hot dog,100,320,25,yes,USDA beef frankfurter 314-330 kcal/100g
+french fries,150,312,25,partial,USDA-derived fast-food fries 280-325 kcal/100g
+mixed rice,300,107,25,yes,USDA-derived white rice with other vegetables 106-107 kcal/100g (FDC 2709027)
+goya chanpuru,150,128,25,partial,bitter melon stir-fry 116-139 kcal/100g; recipes vary

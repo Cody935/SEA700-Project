@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap &amp; Estimate: meal calories from a photo</title>
+<meta name="description" content="Estimate what is on a plate and how many calories it has from one photo. SEA710 course project, Seneca Polytechnic.">
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1c2430; --muted:#5b6675; --line:#dfe4ea;
+  --accent:#2a6fdb; --accent-ink:#ffffff; --soft:#e8f0fc; --warn:#fff6e0; --warn-line:#f0d9a0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12161c; --card:#1b212a; --ink:#e8ecf1; --muted:#9aa6b6; --line:#2c3541;
+         --accent:#6aa3ff; --accent-ink:#0f1620; --soft:#1e2b40; --warn:#2b2516; --warn-line:#5b4a1f; }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header.hero{padding:56px 0 34px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--soft),transparent)}
+.kicker{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.15;margin:0 0 12px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:720px;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.sub{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sub .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px 20px;white-space:nowrap}
+nav.sub a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+nav.sub a:hover{color:var(--accent)}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 6px}
+h3{font-size:1.1rem;margin:26px 0 6px}
+p.sec-lead{color:var(--muted);margin:0 0 20px;max-width:760px}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font-size:1.9rem;line-height:1.2;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.93rem}
+figure{margin:18px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:6px}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.notice{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px}
+.demo-frame{width:100%;height:820px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;margin:0 0 10px;padding:12px 14px 12px 52px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;text-align:center;line-height:26px;font-size:.9rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:.88rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+ul.clean{padding-left:20px;margin:6px 0}
+ul.clean li{margin:4px 0}
+.team{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
+.video{aspect-ratio:16/9;width:100%;border:0;border-radius:14px}
+@media (max-width:600px){.demo-frame{height:700px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">SEA710 course project &middot; Seneca Polytechnic &middot; Group 3</p>
+    <h1>Snap &amp; Estimate</h1>
+    <p class="lead">Upload one photo of a meal and get an estimate of what is on the plate, how much of each food there is, and how many calories the meal has, with a stated range, not a single over-confident number.</p>
+    <div class="btns">
+      <a class="btn primary" href="#demo">Try the live demo</a>
+      <a class="btn" href="https://github.com/Cody935/SEA700-Project">Code on GitHub</a>
+      <a class="btn" href="#video" id="video-btn" hidden>Watch the video</a>
+      <a class="btn" href="#results">See the results</a>
+    </div>
+  </div>
+</header>
+
+<nav class="sub"><div class="wrap">
+  <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#limits">Limitations</a><a href="#run">Run it yourself</a><a href="#team">Team &amp; credits</a>
+</div></nav>
+
+<main>
+
+<section id="demo"><div class="wrap">
+  <h2>Try it</h2>
+  <p class="sec-lead">Upload a photo with the <b>whole plate in view</b>. Photos taken from directly above give a per-food breakdown; photos taken at an angle give one whole-plate total. Set the plate diameter (default 26&nbsp;cm): the plate is the ruler used to turn pixels into grams.</p>
+  <div id="demo-box"></div>
+  <p style="color:var(--muted);font-size:.92rem;margin-top:10px">These are rough estimates for a course project. They are not medical or dietary advice.</p>
+</div></section>
+
+<section id="video" hidden><div class="wrap">
+  <h2>Project video</h2>
+  <div id="video-box"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sec-lead">A photo goes through up to five steps. Each step is a separate model or algorithm that we trained or built and tested on its own.</p>
+  <figure>
+    <img src="img/pipeline.png" alt="System diagram: meal photo to ingredient segmenter, plate finder, height network, portion model and web app; angled photos go to a whole-plate model.">
+    <figcaption>Blue boxes are the models and algorithms we trained or built; the orange box is our first model (whole dishes), kept as an alternative.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b>Ingredient segmenter.</b> A YOLO11s-seg model trained on FoodSeg103 outlines each of 103 kinds of ingredient in the photo.</li>
+    <li><b>Plate finder.</b> The plate rim is found with edge detection and ellipse fitting. Its known size gives the scale (cm per pixel) and its shape gives the camera tilt.</li>
+    <li><b>Height network.</b> A U-Net with a ResNet34 encoder, trained on Nutrition5k depth images, predicts how high the food is piled at every pixel, from the photo alone.</li>
+    <li><b>Portion model.</b> Volume of each food group times fitted grams and kcal per cm&sup3; (13 food groups, fitted on weighed dishes) gives grams and calories, with a range.</li>
+    <li><b>Web app.</b> Shows the outlines, a height map and a table per food, and exports a CSV file. Photos taken at an angle are sent to a separate <b>whole-plate model</b> (ResNet-34 trained on frames of Nutrition5k side-view videos) that gives one total.</li>
+  </ol>
+  <h3>The data</h3>
+  <p>Nutrition5k filmed each dish from above (with a depth camera) and from four side cameras while it turned on a plate. We used the overhead depth data to learn height and portion size, and the side-view video frames to train the angled-photo model.</p>
+  <div class="grid two">
+    <figure><img src="img/height_examples.jpg" alt="Four dishes: overhead photo, height measured by the depth sensor, height predicted from the photo."><figcaption>Overhead photo, measured height and predicted height for four test dishes. In the first row the sensor counts the whole plate as food; the learned height does not.</figcaption></figure>
+    <figure><img src="img/side_views.png" alt="One dish seen by four side cameras."><figcaption>One dish seen by the four side cameras that give the angled-photo training frames.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2>Results</h2>
+  <p class="sec-lead">Every number comes from held-out test data that the models never saw in training. &ldquo;Median error&rdquo; is the median absolute percentage error.</p>
+  <div class="grid stats">
+    <div class="card stat"><b>20.5% / 25.7%</b><span>Angled photo, one photo: median error for mass / calories (guessing the average dish: 53.3% / 64.7%)</span></div>
+    <div class="card stat"><b>93 g / 147 kcal</b><span>Overhead photo: mean absolute error of the full method (guessing the average dish: 115 g / 167 kcal)</span></div>
+    <div class="card stat"><b>0.33</b><span>Ingredient segmenter: mask mAP50 on the held-out FoodSeg103 test set; 26 of 103 ingredients at 0.5 or more</span></div>
+    <div class="card stat"><b>about 0.7 s</b><span>Time for the whole overhead pipeline on two CPU threads</span></div>
+  </div>
+
+  <h3>Angled photos: whole-plate model (671 test dishes)</h3>
+  <div class="scroll"><table>
+    <tr><th>Measure</th><th class="n">Single photo</th><th class="n">Dishes (frames averaged)</th><th class="n">Average-dish guess</th></tr>
+    <tr><td>Mass, median error</td><td class="n"><b>20.5%</b></td><td class="n">17.8%</td><td class="n">53.3%</td></tr>
+    <tr><td>Calories, median error</td><td class="n"><b>25.7%</b></td><td class="n">22.9%</td><td class="n">64.7%</td></tr>
+    <tr><td>Mass, mean absolute error</td><td class="n">44.8 g</td><td class="n">36.4 g</td><td class="n">105.8 g</td></tr>
+    <tr><td>Calories, mean absolute error</td><td class="n">68.3 kcal</td><td class="n">61.4 kcal</td><td class="n">158.2 kcal</td></tr>
+    <tr><td>Within 20% of the truth (mass / calories)</td><td class="n">49% / 40%</td><td class="n">55% / 45%</td><td class="n">17% / 9%</td></tr>
+  </table></div>
+  <div class="grid two">
+    <figure><img src="img/angled_scatter.png" alt="Predicted against true mass and calories for the test dishes on log scales."><figcaption>Predicted against true values (log scale). Grey: single photos; blue: dishes with their frames averaged.</figcaption></figure>
+    <figure><img src="img/angled_per_camera.png" alt="Median error by side camera against the baseline."><figcaption>Error by side camera: 19&ndash;22% for mass and 24&ndash;27% for calories on every camera.</figcaption></figure>
+  </div>
+  <figure><img src="img/angled_examples.png" alt="Random test photos with true and predicted mass and calories."><figcaption>Random test photos with the true and predicted values (not seen in training).</figcaption></figure>
+  <p>The model first over-predicted by about a third. We measured the bias on held-out validation dishes and removed it with a calibration fitted on those dishes only; this lowered the typical error from 36.8% to 20.5% for mass and from 30.3% to 25.7% for calories.</p>
+
+  <h3>Overhead photos: portions and calories (506 test dishes)</h3>
+  <div class="scroll"><table>
+    <tr><th>Method</th><th class="n">Mass median error</th><th class="n">Mass MAE</th><th class="n">kcal median error</th><th class="n">kcal MAE</th></tr>
+    <tr><td>Constant (training median)</td><td class="n">50.4%</td><td class="n">115.3 g</td><td class="n">57.8%</td><td class="n">167.3</td></tr>
+    <tr><td>Total food area &times; one density</td><td class="n">40.5%</td><td class="n">104.4 g</td><td class="n">51.9%</td><td class="n">149.0</td></tr>
+    <tr><td>Area per food group</td><td class="n">43.4%</td><td class="n">96.1 g</td><td class="n">58.2%</td><td class="n">159.8</td></tr>
+    <tr><td><b>Volume, predicted height (full method)</b></td><td class="n">44.6%</td><td class="n"><b>93.2 g</b></td><td class="n">53.2%</td><td class="n"><b>147.4</b></td></tr>
+    <tr><td>Volume, measured height (depth sensor)</td><td class="n">48.5%</td><td class="n">118.0 g</td><td class="n">57.5%</td><td class="n">169.0</td></tr>
+  </table></div>
+  <p>The full method has the lowest mean absolute errors (19% and 12% below the constant guess), but its median errors are only about 5 points better, because the dishes are small and the segmenter is imperfect. The angled model has about half the error of the overhead models on the 472 dishes that both cover, but the two are not a controlled comparison: different photos, different training sets, and the overhead models give a value per food.</p>
+  <figure><img src="img/portion_methods.png" alt="Comparison of the portion methods on held-out dishes."><figcaption>Comparison of the portion methods on held-out Nutrition5k dishes.</figcaption></figure>
+
+  <h3>Ingredient segmenter (FoodSeg103 test set, 2,135 images)</h3>
+  <figure><img src="img/segmenter.png" alt="Validation mAP per epoch and test AP50 of the best and worst ingredients."><figcaption>(a) Validation mask mAP per epoch; training stopped at epoch 59 and kept epoch 34; the orange dot is the test score. (b) Test AP50 of the 10 best and 10 worst ingredients.</figcaption></figure>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <h2>Limitations</h2>
+  <ul class="clean">
+    <li>These are <b>rough estimates</b>: more than half of the angled-photo calorie estimates are more than 20% off, and the overhead method is only modestly better than guessing the average dish. Do not use it for precise dietary tracking.</li>
+    <li>The models learned from <b>cafeteria plates photographed in one lab</b> (Nutrition5k) and mostly Japanese dishes (UECFoodPix). Phone photos of other plates, cuisines and lighting can be further off. We did not test the app on weighed meals of our own.</li>
+    <li>The angled model gives one total for the plate, no breakdown by food, and over-estimates small dishes and under-estimates large ones.</li>
+    <li>The plate size is an assumption (26 cm unless you change it). A 23 cm plate taken as 26 cm overstates areas by about 28%.</li>
+    <li>65 of 705 official test dishes have a near-identical dish in the training data scanned minutes apart, so the test results may be slightly optimistic.</li>
+    <li>The angled model was trained with reduced settings on a laptop CPU; with a GPU, a larger model and several random seeds it would probably improve.</li>
+  </ul>
+</div></section>
+
+<section id="run"><div class="wrap">
+  <h2>Run it yourself</h2>
+  <p class="sec-lead">All code, the trained models and the results tables are in the <a href="https://github.com/Cody935/SEA700-Project">GitHub repository</a>.</p>
+<pre>git clone https://github.com/Cody935/SEA700-Project
+cd SEA700-Project/app
+pip install -r requirements.txt
+python frontend.py          # opens http://127.0.0.1:7860</pre>
+  <p>To retrain the angled-photo model (needs ffmpeg; about 8 hours on a laptop CPU, far less on a GPU):</p>
+<pre>cd training
+pip install numpy pandas requests matplotlib pillow torch torchvision
+python train_angled_model.py --stage download
+python train_angled_model.py --stage train --arch resnet34 --img 224 --frames-per-video 3 --epochs 12 --allow-cpu</pre>
+  <p>The ingredient segmenter and the height/portion models are trained with the two Colab notebooks in <code>training/</code>.</p>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <h2>Team &amp; credits</h2>
+  <div class="grid team">
+    <div class="card"><b>Cody</b><br><span style="color:var(--muted)">Calorie mapping, testing, documentation; angled-photo model</span></div>
+    <div class="card"><b>Kevin</b><br><span style="color:var(--muted)">Model integration</span></div>
+    <div class="card"><b>Ryan</b><br><span style="color:var(--muted)">Data preparation and evaluation</span></div>
+    <div class="card"><b>Amir</b><br><span style="color:var(--muted)">Website front end</span></div>
+  </div>
+  <h3>Datasets and tools</h3>
+  <ul class="clean">
+    <li>Nutrition5k (Thames et al., CVPR 2021); FoodSeg103 (Wu et al., ACM MM 2021); UECFoodPix Complete (Okamoto &amp; Yanai, 2021); ECUSTFD; USDA FoodData Central. Each dataset keeps its own licence; the datasets themselves are not in this repository.</li>
+    <li>Ultralytics YOLO11, PyTorch, torchvision, OpenCV, SciPy and Gradio. The full reference list is in the project report.</li>
+  </ul>
+  <h3>Use of AI</h3>
+  <p>Most of the code and the first drafts of the text were written with Claude (Anthropic) and were run, checked and corrected by the team, who decided which approaches to keep. The datasets, the measured results and the team&rsquo;s decisions are not AI-generated. The project report gives the full acknowledgement.</p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">SEA710 course project, Seneca Polytechnic. Estimates are approximate and not medical or dietary advice.</div></footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var cfg = window.SITE || {};
+  var box = document.getElementById('demo-box');
+  if (cfg.DEMO_URL) {
+    var f = document.createElement('iframe');
+    f.className = 'demo-frame'; f.src = cfg.DEMO_URL; f.title = 'Snap and Estimate live demo';
+    f.loading = 'lazy'; f.allow = 'clipboard-write';
+    box.appendChild(f);
+    var p = document.createElement('p');
+    p.style.cssText = 'color:var(--muted);font-size:.92rem;margin-top:8px';
+    p.innerHTML = 'Not loading? <a href="' + cfg.DEMO_URL + '" target="_blank" rel="noopener">Open the demo in its own tab</a>. The free server may need about a minute to wake up.';
+    box.appendChild(p);
+  } else {
+    box.innerHTML = '<div class="notice"><b>The live demo is not connected yet.</b> You can run the same app on your own computer: see <a href="#run">Run it yourself</a>.</div>';
+  }
+  var v = cfg.VIDEO_URL;
+  if (v) {
+    document.getElementById('video').hidden = false;
+    document.getElementById('video-btn').hidden = false;
+    var vb = document.getElementById('video-box');
+    var m = v.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
+    if (m) {
+      var fr = document.createElement('iframe');
+      fr.className = 'video'; fr.src = 'https://www.youtube.com/embed/' + m[1];
+      fr.title = 'Project video'; fr.allowFullscreen = true; vb.appendChild(fr);
+    } else {
+      vb.innerHTML = '<a class="btn primary" href="' + v + '" target="_blank" rel="noopener">Watch the project video</a>';
+    }
+  }
+})();
+</script>
+</body>
+</html>

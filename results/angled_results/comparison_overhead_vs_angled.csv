@@ -1,0 +1,11 @@
+target,method,n,MAE,med_APE,within20,bias
+mass_g,overhead area model (groups),472,94.0,42.2,22.7,-22.0
+mass_g,"overhead volume, predicted height",472,90.9,44.2,23.1,-18.4
+mass_g,"overhead volume, measured height (oracle)",472,117.7,48.8,20.3,-24.7
+mass_g,"angled, dish avg (calibrated)",472,40.7,18.7,53.0,0.3
+mass_g,"angled, single photo (calibrated)",6322,50.7,21.4,47.3,-0.5
+kcal,overhead area model (groups),472,159.3,57.7,12.3,-50.2
+kcal,"overhead volume, predicted height",472,147.0,53.2,14.6,-34.7
+kcal,"overhead volume, measured height (oracle)",472,170.0,59.3,16.1,-47.4
+kcal,"angled, dish avg (calibrated)",472,71.1,23.9,44.9,-6.8
+kcal,"angled, single photo (calibrated)",6322,79.6,26.0,39.5,-8.3

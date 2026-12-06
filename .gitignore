@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.ipynb_checkpoints/
+# local training run folder (extracted video frames, checkpoints)
+foodcal_runs/
+*.zip

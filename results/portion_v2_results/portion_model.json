@@ -1,0 +1,218 @@
+{
+ "version": 1,
+ "source": "Nutrition5k overhead dishes, FoodSeg103 ingredient model foodseg103_seg.pt",
+ "conf": 0.25,
+ "fitted_on_dishes": 2754,
+ "groups": {
+  "leafy greens": {
+   "classes": [
+    "lettuce",
+    "salad",
+    "cabbage",
+    "rape",
+    "cilantro mint",
+    "spring onion",
+    "kelp",
+    "seaweed",
+    "bean sprouts"
+   ],
+   "g_per_cm2": 0.3681,
+   "kcal_per_cm2": 0.1519,
+   "dishes": 964
+  },
+  "vegetables": {
+   "classes": [
+    "tomato",
+    "cucumber",
+    "carrot",
+    "broccoli",
+    "cauliflower",
+    "pepper",
+    "onion",
+    "eggplant",
+    "pumpkin",
+    "white radish",
+    "asparagus",
+    "celery stick",
+    "okra",
+    "snow peas",
+    "green beans",
+    "French beans",
+    "bamboo shoots",
+    "garlic",
+    "ginger",
+    "corn",
+    "king oyster mushroom",
+    "shiitake",
+    "enoki mushroom",
+    "oyster mushroom",
+    "white button mushroom",
+    "olives"
+   ],
+   "g_per_cm2": 0.8751,
+   "kcal_per_cm2": 0.3386,
+   "dishes": 1362
+  },
+  "potato": {
+   "classes": [
+    "potato",
+    "french fries"
+   ],
+   "g_per_cm2": 1.1811,
+   "kcal_per_cm2": 0.8597,
+   "dishes": 462
+  },
+  "fruit": {
+   "classes": [
+    "apple",
+    "date",
+    "apricot",
+    "avocado",
+    "banana",
+    "strawberry",
+    "cherry",
+    "blueberry",
+    "raspberry",
+    "mango",
+    "peach",
+    "lemon",
+    "pear",
+    "fig",
+    "pineapple",
+    "grape",
+    "kiwi",
+    "melon",
+    "orange",
+    "watermelon",
+    "dried cranberries"
+   ],
+   "g_per_cm2": 1.1278,
+   "kcal_per_cm2": 0.6973,
+   "dishes": 748
+  },
+  "rice, noodles, pasta": {
+   "classes": [
+    "rice",
+    "noodles",
+    "pasta"
+   ],
+   "g_per_cm2": 1.0576,
+   "kcal_per_cm2": 1.1351,
+   "dishes": 377
+  },
+  "bread and baked": {
+   "classes": [
+    "bread",
+    "hamburg",
+    "pizza",
+    "pie",
+    "hanamaki baozi",
+    "wonton dumplings",
+    "biscuit",
+    "egg tart",
+    "cake"
+   ],
+   "g_per_cm2": 1.0024,
+   "kcal_per_cm2": 1.3015,
+   "dishes": 138
+  },
+  "meat": {
+   "classes": [
+    "steak",
+    "pork",
+    "chicken duck",
+    "sausage",
+    "fried meat",
+    "lamb"
+   ],
+   "g_per_cm2": 0.926,
+   "kcal_per_cm2": 1.3838,
+   "dishes": 919
+  },
+  "fish and seafood": {
+   "classes": [
+    "fish",
+    "crab",
+    "shellfish",
+    "shrimp"
+   ],
+   "g_per_cm2": 1.1154,
+   "kcal_per_cm2": 1.1248,
+   "dishes": 306
+  },
+  "egg and tofu": {
+   "classes": [
+    "egg",
+    "tofu"
+   ],
+   "g_per_cm2": 1.146,
+   "kcal_per_cm2": 1.2712,
+   "dishes": 157
+  },
+  "beans and nuts": {
+   "classes": [
+    "red beans",
+    "soy",
+    "almond",
+    "cashew",
+    "walnut",
+    "peanut"
+   ],
+   "g_per_cm2": 0.9529,
+   "kcal_per_cm2": 1.2442,
+   "dishes": 124
+  },
+  "sauce, soup, drinks": {
+   "classes": [
+    "sauce",
+    "soup",
+    "wine",
+    "milkshake",
+    "coffee",
+    "juice",
+    "milk",
+    "tea"
+   ],
+   "g_per_cm2": 0.1434,
+   "kcal_per_cm2": 0.0658,
+   "dishes": 79
+  },
+  "sweets and dairy": {
+   "classes": [
+    "candy",
+    "chocolate",
+    "popcorn",
+    "pudding",
+    "ice cream",
+    "cheese butter"
+   ],
+   "g_per_cm2": 0.3671,
+   "kcal_per_cm2": 0.1441,
+   "dishes": 298
+  },
+  "other": {
+   "classes": [
+    "other ingredients"
+   ],
+   "g_per_cm2": 1.0876,
+   "kcal_per_cm2": 1.0792,
+   "dishes": 71
+  }
+ },
+ "all_food": {
+  "g_per_cm2": 1.1387,
+  "kcal_per_cm2": 1.2407
+ },
+ "lambda": {
+  "mass_g": 300,
+  "kcal": 300
+ },
+ "test": {
+  "dishes": 506,
+  "mass_median_ape_pct": 43.4,
+  "mass_mae_g": 96.1,
+  "kcal_median_ape_pct": 58.2,
+  "kcal_mae": 159.8
+ },
+ "scale_note": "areas use nominal D435 intrinsics (fx = 616 px at 640x480) at the median non-food depth"
+}

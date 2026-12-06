@@ -1,0 +1,67 @@
+{
+  "model": "resnet34 (ImageNet), multi-task regression of log1p values",
+  "targets": [
+    "mass_g",
+    "kcal",
+    "fat_g",
+    "carb_g",
+    "protein_g"
+  ],
+  "img": 224,
+  "resize": 252,
+  "train_dishes": 3330,
+  "train_frames": 24992,
+  "frames_per_video_used": 3,
+  "epochs": 12,
+  "test": {
+    "dishes": 671,
+    "frames": 9210,
+    "split": "official Nutrition5k RGB split",
+    "single_photo": {
+      "mass_median_ape_pct": 20.5,
+      "kcal_median_ape_pct": 25.7,
+      "mass_mae_g": 44.8,
+      "kcal_mae": 68.3
+    },
+    "dish_average": {
+      "mass_median_ape_pct": 17.8,
+      "kcal_median_ape_pct": 22.9,
+      "mass_mae_g": 36.4,
+      "kcal_mae": 61.4
+    },
+    "baseline_median": {
+      "mass_median_ape_pct": 53.3,
+      "kcal_median_ape_pct": 64.7
+    },
+    "per_camera": [
+      {
+        "camera": "A",
+        "frames": 2158,
+        "mass_median_APE_pct": 19.2,
+        "kcal_median_APE_pct": 24.1
+      },
+      {
+        "camera": "B",
+        "frames": 2373,
+        "mass_median_APE_pct": 19.5,
+        "kcal_median_APE_pct": 26.5
+      },
+      {
+        "camera": "C",
+        "frames": 2334,
+        "mass_median_APE_pct": 20.9,
+        "kcal_median_APE_pct": 27.4
+      },
+      {
+        "camera": "D",
+        "frames": 2345,
+        "mass_median_APE_pct": 22.3,
+        "kcal_median_APE_pct": 25.1
+      }
+    ]
+  },
+  "best_epoch": 7,
+  "training": "12 epochs on a laptop CPU; epoch 7 selected on validation (lowest validation error); a later 3-epoch fine-tune pass did not improve validation and was discarded",
+  "calibration": "per-target offset fitted on the validation dishes only and stored in y_mu; about x0.76 mass, x0.83 kcal (median validation bias before: +31% mass, +20% kcal)",
+  "note": "The original angled_model.json written by the script said epochs=3 (that was the discarded fine-tune pass). Corrected here."
+}

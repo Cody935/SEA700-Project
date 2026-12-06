@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "mode": "volume",
+ "height_model": "height_model.pt",
+ "cm_per_px": 0.11429510655232578,
+ "conf": 0.25,
+ "fitted_on_dishes": 394,
+ "groups": {
+  "leafy greens": {
+   "g_per_cm3": 0.415,
+   "kcal_per_cm3": 0.425
+  },
+  "vegetables": {
+   "g_per_cm3": 1.0616,
+   "kcal_per_cm3": 0.5127
+  },
+  "potato": {
+   "g_per_cm3": 1.4278,
+   "kcal_per_cm3": 1.1484
+  },
+  "fruit": {
+   "g_per_cm3": 0.9061,
+   "kcal_per_cm3": 0.5596
+  },
+  "rice, noodles, pasta": {
+   "g_per_cm3": 0.8058,
+   "kcal_per_cm3": 1.185
+  },
+  "bread and baked": {
+   "g_per_cm3": 0.4291,
+   "kcal_per_cm3": 1.3639
+  },
+  "meat": {
+   "g_per_cm3": 1.645,
+   "kcal_per_cm3": 1.6755
+  },
+  "fish and seafood": {
+   "g_per_cm3": 1.6051,
+   "kcal_per_cm3": 1.4997
+  },
+  "egg and tofu": {
+   "g_per_cm3": 1.4777,
+   "kcal_per_cm3": 1.4844
+  },
+  "beans and nuts": {
+   "g_per_cm3": 1.0894,
+   "kcal_per_cm3": 1.4542
+  },
+  "sauce, soup, drinks": {
+   "g_per_cm3": 1.2585,
+   "kcal_per_cm3": 1.4297
+  },
+  "sweets and dairy": {
+   "g_per_cm3": 1.0857,
+   "kcal_per_cm3": 1.3244
+  },
+  "other": {
+   "g_per_cm3": 1.6834,
+   "kcal_per_cm3": 1.4909
+  }
+ },
+ "all_food": {
+  "g_per_cm3": 1.3969,
+  "kcal_per_cm3": 1.4403
+ },
+ "test": {
+  "dishes": 506,
+  "mass_median_ape_pct": 44.6,
+  "mass_mae_g": 93.2,
+  "kcal_median_ape_pct": 53.2,
+  "kcal_mae": 147.4,
+  "height_mae_cm_food_pixels": 1.1,
+  "volume_median_ape_pct": 31.3
+ }
+}
