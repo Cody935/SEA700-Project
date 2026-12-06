@@ -9,5 +9,8 @@ window.SITE = {
   COLAB_URL: "https://colab.research.google.com/github/Cody935/SEA700-Project/blob/main/app/run_in_colab.ipynb",
   DEMO_URL: "",
   VIDEO_URL: "",
-  SCREENSHOTS: []
+  SCREENSHOTS: [
+    {src: "img/screenshot-overhead.png", caption: "The app on one of our own photos (rice with braised pork, taken from above, default 26 cm plate setting). The total looks high for one bowl: the estimate depends strongly on the plate-diameter setting."},
+    {src: "img/own-photo.png", caption: "Same photo, left to right: ingredient outlines, predicted food height, and the label from the dish detector (wrong: it is not tofu)."}
+  ]
 };

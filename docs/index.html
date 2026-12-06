@@ -159,6 +159,28 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
   <p>The full method has the lowest mean absolute errors (19% and 12% below the constant guess), but its median errors are only about 5 points better, because the dishes are small and the segmenter is imperfect. The angled model has about half the error of the overhead models on the 472 dishes that both cover, but the two are not a controlled comparison: different photos, different training sets, and the overhead models give a value per food.</p>
   <figure><img src="img/portion_methods.png" alt="Comparison of the portion methods on held-out dishes."><figcaption>Comparison of the portion methods on held-out Nutrition5k dishes.</figcaption></figure>
 
+  <h3>The app on 8 photos with known values</h3>
+  <p>We ran 8 photos from the Nutrition5k test set through the app and compared its output with the weighed values. We chose them after seeing earlier evaluation results and kept two failure cases in on purpose, so this <b>illustrates how the app behaves; it is not an accuracy estimate</b> (the test-set tables above are).</p>
+  <div class="scroll"><table>
+    <tr><th>Photo</th><th>What it shows</th><th class="n">True g / kcal</th><th class="n">App g</th><th class="n">App kcal (range)</th><th>True kcal in range?</th></tr>
+    <tr><td>angled 1562168696</td><td>greens, grapes, tomatoes, honeydew</td><td class="n">141 / 95</td><td class="n">161</td><td class="n">85 (63&ndash;107)</td><td>yes</td></tr>
+    <tr><td>angled 1551314095</td><td>one small round item</td><td class="n">45 / 21</td><td class="n">38</td><td class="n">18 (13&ndash;22)</td><td>yes</td></tr>
+    <tr><td>angled 1565035802</td><td>cauliflower, peppers, tomatoes</td><td class="n">250 / 69</td><td class="n">205</td><td class="n">57 (43&ndash;72)</td><td>yes</td></tr>
+    <tr><td>angled 1559844272</td><td>almonds</td><td class="n">80 / 463</td><td class="n">78</td><td class="n">346 (257&ndash;435)</td><td>no</td></tr>
+    <tr><td>angled 1566246573</td><td>chicken, grapes, broccoli, greens</td><td class="n">421 / 564</td><td class="n">430</td><td class="n">401 (298&ndash;504)</td><td>no</td></tr>
+    <tr><td>overhead 1566838317</td><td>pineapple, watermelon, white plate</td><td class="n">284 / 114</td><td class="n">246</td><td class="n">149 (33&ndash;266)</td><td>yes</td></tr>
+    <tr><td>overhead 1558461792</td><td>tomatoes, almonds, spinach, grapes</td><td class="n">233 / 331</td><td class="n">144</td><td class="n">121 (57&ndash;185)</td><td>no</td></tr>
+    <tr><td>overhead 1566501575</td><td>rice and carrot in a metal bowl</td><td class="n">54 / 252 (label doubtful)</td><td class="n">291</td><td class="n">228 (50&ndash;406)</td><td>yes (label doubtful)</td></tr>
+  </table></div>
+  <ul class="clean">
+    <li>Angled photos: mass within 3&ndash;18% of the truth, calories 11&ndash;29% too low in all five.</li>
+    <li>Overhead photos: mixed. The almonds were given the average density of their food group (1.3 kcal per gram; real almonds have about 5.8), and the label of the metal-bowl photo (54 g and 252 kcal) cannot be right for rice and carrot, so we do not count it as an error.</li>
+  </ul>
+  <div class="grid two">
+    <figure><img src="img/test-angled.png" alt="App output on three angled test photos."><figcaption>Angled photos: the dish detector&rsquo;s labels (&ldquo;green salad&rdquo;, and &ldquo;fermented soybeans&rdquo; for almonds, which is wrong).</figcaption></figure>
+    <figure><img src="img/test-overhead.png" alt="App output on four overhead test photos."><figcaption>Overhead photos: the fruit plate, the blue plate with ingredient outlines and with the dish detector&rsquo;s label, and the metal bowl.</figcaption></figure>
+  </div>
+
   <h3>Ingredient segmenter (FoodSeg103 test set, 2,135 images)</h3>
   <figure><img src="img/segmenter.png" alt="Validation mAP per epoch and test AP50 of the best and worst ingredients."><figcaption>(a) Validation mask mAP per epoch; training stopped at epoch 59 and kept epoch 34; the orange dot is the test score. (b) Test AP50 of the 10 best and 10 worst ingredients.</figcaption></figure>
 </div></section>
@@ -168,7 +190,10 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
   <ul class="clean">
     <li>These are <b>rough estimates</b>: more than half of the angled-photo calorie estimates are more than 20% off, and the overhead method is only modestly better than guessing the average dish. Do not use it for precise dietary tracking.</li>
     <li>The models learned from <b>cafeteria plates photographed in one lab</b> (Nutrition5k) and mostly Japanese dishes (UECFoodPix). Phone photos of other plates, cuisines and lighting can be further off. We did not test the app on weighed meals of our own.</li>
+    <li>Calorie-dense foods such as nuts are under-estimated, because each food group has one average density.</li>
     <li>The angled model gives one total for the plate, no breakdown by food, and over-estimates small dishes and under-estimates large ones.</li>
+    <li>In informal tests on our own photos, the angled-photo model was unreliable for most foods; its estimates were only reasonable for Asian dishes. We did not measure this systematically.</li>
+    <li>For photos taken from above, the estimate depends strongly on the plate-diameter setting: a diameter set larger than the real plate or bowl inflates every food. Our own example photo (above) used the default 26&nbsp;cm and looks over-estimated.</li>
     <li>The plate size is an assumption (26 cm unless you change it). A 23 cm plate taken as 26 cm overstates areas by about 28%.</li>
     <li>65 of 705 official test dishes have a near-identical dish in the training data scanned minutes apart, so the test results may be slightly optimistic.</li>
     <li>The angled model was trained with reduced settings on a laptop CPU; with a GPU, a larger model and several random seeds it would probably improve.</li>
